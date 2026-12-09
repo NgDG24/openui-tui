@@ -1,0 +1,345 @@
+/* Burn The Chat — Obsidian & Ember Theme for openui-tui */
+
+Screen {
+    background: #0b0f17;
+    color: #e2e8f0;
+}
+
+#topbar {
+    height: 3;
+    background: #111827;
+    border-bottom: solid #1e293b;
+    padding: 0 2;
+    align: left middle;
+}
+
+#brand {
+    width: auto;
+    color: #f97316;
+    text-style: bold;
+    padding: 0 2 0 0;
+}
+
+#scene-tabs {
+    width: 1fr;
+    height: 3;
+    align: left middle;
+}
+
+.scene-btn {
+    min-width: 12;
+    height: 1;
+    margin: 0 1 0 0;
+    padding: 0 1;
+    background: #1e293b;
+    color: #94a3b8;
+    border: none;
+}
+
+.scene-btn:focus {
+    background: #334155;
+    color: #f8fafc;
+    text-style: none;
+}
+
+.scene-btn-active {
+    background: #f97316;
+    color: #0b0f17;
+    text-style: bold;
+}
+
+.scene-btn-active:focus {
+    background: #f97316;
+    color: #0b0f17;
+    text-style: bold;
+}
+
+#status-pill {
+    width: auto;
+    color: #34d399;
+    text-style: bold;
+    padding: 0 2 0 0;
+}
+
+#token-badge {
+    width: auto;
+    color: #fbbf24;
+    background: #1e293b;
+    padding: 0 1;
+}
+
+#workspace {
+    height: 1fr;
+}
+
+#source-pane {
+    width: 36%;
+    background: #0d131f;
+    border-right: solid #1e293b;
+    padding: 1;
+}
+
+#source-header {
+    height: 1;
+    color: #fbbf24;
+    text-style: bold;
+    margin-bottom: 1;
+}
+
+#source-scroll {
+    height: 1fr;
+}
+
+#render-pane {
+    width: 1fr;
+    padding: 1 2;
+}
+
+.oui-renderer {
+    height: 1fr;
+}
+
+#inspector-pane {
+    height: 8;
+    background: #0f172a;
+    border-top: solid #f97316;
+    padding: 0 1;
+}
+
+#inspector-header {
+    height: 1;
+    color: #f97316;
+    text-style: bold;
+}
+
+#inspector-body {
+    height: 1fr;
+}
+
+#chat-bar {
+    height: 3;
+    background: #111827;
+    border-top: solid #1e293b;
+    padding: 0 1;
+    align: left middle;
+}
+
+#chat-input {
+    width: 1fr;
+    background: #0b0f17;
+    border: tall #334155;
+    color: #f8fafc;
+}
+
+#chat-input:focus {
+    border: tall #f97316;
+}
+
+#footer-bar {
+    height: 1;
+    background: #0f172a;
+    color: #94a3b8;
+    padding: 0 2;
+}
+
+/* ── OpenUI Component Styles ── */
+
+.oui-stack-col {
+    height: auto;
+    width: 100%;
+}
+
+.oui-stack-row {
+    height: auto;
+    width: 100%;
+    align: left middle;
+}
+
+.oui-gap-xs { margin-bottom: 0; }
+.oui-gap-s { margin-bottom: 0; }
+.oui-gap-m { margin-bottom: 1; }
+.oui-gap-l { margin-bottom: 1; }
+
+.oui-card {
+    height: auto;
+    width: 1fr;
+    background: #111827;
+    border: round #1e293b;
+    padding: 1 2;
+    margin: 0 1 1 0;
+}
+
+.oui-card-sunk {
+    background: #0f172a;
+    border: round #334155;
+    padding: 0 2;
+}
+
+.oui-card-clear {
+    background: transparent;
+    border: none;
+    padding: 0 1;
+}
+
+.oui-card-header {
+    height: auto;
+    margin-bottom: 0;
+}
+
+.oui-metric {
+    width: 1fr;
+    height: auto;
+    background: #111827;
+    border: round #1e293b;
+    padding: 1 2;
+    margin: 0 1 1 0;
+}
+
+.oui-callout {
+    height: auto;
+    padding: 1 2;
+    margin: 0 0 1 0;
+    background: #111827;
+    border: round #334155;
+}
+
+.oui-callout-info { border: round #38bdf8; background: #0c192c; }
+.oui-callout-success { border: round #34d399; background: #09221a; }
+.oui-callout-warning { border: round #facc15; background: #221d09; }
+.oui-callout-error, .oui-callout-danger { border: round #fb7185; background: #250d14; }
+
+.oui-chart {
+    height: auto;
+    margin: 0 0 1 0;
+}
+
+.oui-table {
+    height: auto;
+    margin: 0 0 1 0;
+}
+
+.oui-tabs {
+    height: auto;
+    width: 100%;
+}
+
+.oui-tabs-bar {
+    height: auto;
+    margin-bottom: 1;
+}
+
+.oui-tab-btn {
+    min-width: 14;
+    height: 3;
+    margin: 0 1 0 0;
+    background: #1e293b;
+    color: #94a3b8;
+    border: none;
+}
+
+.oui-tab-active {
+    background: #38bdf8;
+    color: #0b0f17;
+    text-style: bold;
+}
+
+.oui-tab-pane {
+    height: auto;
+    width: 100%;
+}
+
+.oui-form {
+    height: auto;
+    width: 100%;
+}
+
+.oui-form-control {
+    height: auto;
+    margin-bottom: 1;
+}
+
+.oui-field-label {
+    color: #cbd5e1;
+    text-style: bold;
+    margin-bottom: 0;
+}
+
+.oui-field-hint {
+    height: auto;
+    margin-top: 0;
+}
+
+.oui-field-error {
+    height: auto;
+}
+
+.oui-input-wrap {
+    height: auto;
+}
+
+.oui-input {
+    background: #0b0f17;
+    border: tall #334155;
+    color: #f8fafc;
+}
+
+.oui-input:focus {
+    border: tall #f97316;
+}
+
+.oui-btn-primary {
+    background: #f97316;
+    color: #0b0f17;
+    text-style: bold;
+    border: none;
+    margin: 0 1 0 0;
+    min-width: 14;
+}
+
+.oui-btn-secondary {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: none;
+    margin: 0 1 0 0;
+    min-width: 12;
+}
+
+.oui-btn-tertiary {
+    background: transparent;
+    color: #38bdf8;
+    border: none;
+    margin: 0 1 0 0;
+}
+
+.oui-btn-destructive {
+    background: #fb7185;
+    color: #0b0f17;
+    text-style: bold;
+    border: none;
+    margin: 0 1 0 0;
+}
+
+.oui-slider-row {
+    height: auto;
+    align: left middle;
+}
+
+.oui-slider-btn {
+    min-width: 5;
+    background: #1e293b;
+    color: #f8fafc;
+    border: none;
+}
+
+.oui-slider-bar {
+    width: auto;
+    padding: 0 1;
+}
+
+.oui-modal {
+    height: auto;
+    background: #0f172a;
+    border: double #f97316;
+    padding: 1 2;
+    margin: 1 0;
+}
