@@ -11,7 +11,7 @@ from rich.text import Text
 from textual.app import App, ComposeResult
 from textual.binding import Binding
 from textual.containers import Horizontal, Vertical, VerticalScroll
-from textual.widgets import Button, Input, Static
+from textual.widgets import Button, Input, Static, TextArea
 
 from openui_lang import (
     ActionEvent,
@@ -227,29 +227,38 @@ class OpenUIStudioApp(App[None]):
         pill = self.query_one("#status-pill", Static)
         pill.update(Text("● STREAMING", style="bold #f97316"))
 
-        delay = {"fast": 0.012, "normal": 0.028, "slow": 0.06}.get(self._stream_speed, 0.028)
-        chunk_size = 18 if self._stream_speed == "fast" else 12
+        delay = {"fast": 0.015, "normal": 0.025, "slow": 0.05}.get(self._stream_speed, 0.025)
+        chunk_size = 36 if self._stream_speed == "fast" else 24
         buf = ""
+        step = 0
         for i in range(0, len(program), chunk_size):
             chunk = program[i : i + chunk_size]
             buf += chunk
+            step += 1
             is_last = (i + chunk_size) >= len(program)
             self._update_source_view(buf, streaming=not is_last)
-            renderer.set_response(buf, is_streaming=not is_last)
+            if is_last or "\n" in chunk or step % 2 == 0:
+                renderer.set_response(buf, is_streaming=not is_last)
             if not is_last:
                 await asyncio.sleep(delay)
 
         pill.update(Text("● LIVE", style="bold #34d399"))
 
     async def action_select_scene(self, scene_id: int) -> None:
+        if isinstance(self.focused, (Input, TextArea)):
+            return
         if self._mode == "demo":
             self.load_scene(scene_id, stream=(self._stream_speed != "instant"))
 
     async def action_replay_stream(self) -> None:
+        if isinstance(self.focused, (Input, TextArea)):
+            return
         if self._mode == "demo":
             self.load_scene(self._scene_idx, stream=True)
 
     async def action_apply_patch(self) -> None:
+        if isinstance(self.focused, (Input, TextArea)):
+            return
         if self._mode != "demo":
             return
         scene = next((s for s in DEMO_SCENES if s.id == self._scene_idx), None)
@@ -258,6 +267,11 @@ class OpenUIStudioApp(App[None]):
             merged = renderer.apply_patch(scene.patch)
             self._update_source_view(merged, streaming=False)
             self.query_one("#status-pill", Static).update(Text("● PATCHED", style="bold #fbbf24"))
+
+    async def action_quit(self) -> None:
+        if isinstance(self.focused, (Input, TextArea)):
+            return
+        self.exit()
 
     def action_toggle_source(self) -> None:
         pane = self.query_one("#source-pane")

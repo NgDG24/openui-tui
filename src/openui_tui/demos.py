@@ -163,6 +163,7 @@ chart_card = Card([CardHeader("Throughput (req/s) — BarChart v1"), BarChart(["
 
 SCENE_3_PATCH = """```openui-lang
 alert = null
+root = Stack([hdr, note_card, chart_card], "column", "m")
 chart_card = Card([CardHeader("Throughput (req/s) — Upgraded AreaChart v2"), AreaChart(["10:00", "10:05", "10:10", "10:15", "10:20"], [Series("Requests", [420, 580, 610, 540, 720]), Series("Baseline", [380, 410, 450, 460, 490])], "linear")], "card")
 ```"""
 
@@ -234,7 +235,7 @@ DEMO_SCENES: list[DemoScene] = [
     DemoScene(
         id=1,
         key="ops",
-        title="1. Incident Ops",
+        title="1:Ops",
         subtitle="Streaming Dashboard + Reactive Filters",
         program=SCENE_1_PROGRAM,
         tools_factory=_make_scene1_tools,
@@ -242,7 +243,7 @@ DEMO_SCENES: list[DemoScene] = [
     DemoScene(
         id=2,
         key="triage",
-        title="2. Triage Form",
+        title="2:Form",
         subtitle="Validated Form + @Run Mutation",
         program=SCENE_2_PROGRAM,
         tools_factory=_make_scene2_tools,
@@ -250,7 +251,7 @@ DEMO_SCENES: list[DemoScene] = [
     DemoScene(
         id=3,
         key="edit",
-        title="3. Edit Patch",
+        title="3:Patch",
         subtitle="Live merge_statements() + $state Preservation",
         program=SCENE_3_PROGRAM,
         patch=SCENE_3_PATCH,
@@ -258,14 +259,14 @@ DEMO_SCENES: list[DemoScene] = [
     DemoScene(
         id=4,
         key="errors",
-        title="4. Error Recovery",
+        title="4:Errors",
         subtitle="Drop-and-Render + Structured Diagnostics",
         program=SCENE_4_PROGRAM,
     ),
     DemoScene(
         id=5,
         key="telemetry",
-        title="5. Telemetry",
+        title="5:Stats",
         subtitle="Live Python Query + 2s Refresh Sparkline",
         program=SCENE_5_PROGRAM,
         tools_factory=_make_scene5_tools,

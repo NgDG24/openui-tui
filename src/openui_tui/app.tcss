@@ -27,7 +27,7 @@ Screen {
 }
 
 .scene-btn {
-    min-width: 12;
+    min-width: 8;
     height: 1;
     margin: 0 1 0 0;
     padding: 0 1;
@@ -73,7 +73,7 @@ Screen {
 }
 
 #source-pane {
-    width: 36%;
+    width: 32%;
     background: #0d131f;
     border-right: solid #1e293b;
     padding: 1;
@@ -229,8 +229,9 @@ Screen {
 }
 
 .oui-tab-btn {
-    min-width: 14;
-    height: 3;
+    min-width: 10;
+    height: 1;
+    padding: 0 1;
     margin: 0 1 0 0;
     background: #1e293b;
     color: #94a3b8;
@@ -255,7 +256,7 @@ Screen {
 
 .oui-form-control {
     height: auto;
-    margin-bottom: 1;
+    margin-bottom: 0;
 }
 
 .oui-field-label {
@@ -278,13 +279,14 @@ Screen {
 }
 
 .oui-input {
+    height: 3;
     background: #0b0f17;
-    border: tall #334155;
+    border: round #334155;
     color: #f8fafc;
 }
 
 .oui-input:focus {
-    border: tall #f97316;
+    border: round #f97316;
 }
 
 .oui-btn-primary {
@@ -292,22 +294,28 @@ Screen {
     color: #0b0f17;
     text-style: bold;
     border: none;
+    height: 1;
+    padding: 0 1;
     margin: 0 1 0 0;
-    min-width: 14;
+    min-width: 10;
 }
 
 .oui-btn-secondary {
     background: #1e293b;
     color: #e2e8f0;
     border: none;
+    height: 1;
+    padding: 0 1;
     margin: 0 1 0 0;
-    min-width: 12;
+    min-width: 8;
 }
 
 .oui-btn-tertiary {
     background: transparent;
     color: #38bdf8;
     border: none;
+    height: 1;
+    padding: 0 1;
     margin: 0 1 0 0;
 }
 
@@ -316,6 +324,8 @@ Screen {
     color: #0b0f17;
     text-style: bold;
     border: none;
+    height: 1;
+    padding: 0 1;
     margin: 0 1 0 0;
 }
 
@@ -325,7 +335,9 @@ Screen {
 }
 
 .oui-slider-btn {
-    min-width: 5;
+    min-width: 3;
+    height: 1;
+    padding: 0 1;
     background: #1e293b;
     color: #f8fafc;
     border: none;

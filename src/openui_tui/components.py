@@ -169,7 +169,7 @@ class SliderWidget(Horizontal):
 
     def _render_bar(self) -> Text:
         frac = (self._val - self._min) / (self._max - self._min)
-        w = 22
+        w = 10
         filled = round(frac * w)
         t = Text()
         if self._label_text:
@@ -233,6 +233,24 @@ class OpenUITabsWidget(Vertical):
                 btn.set_class(i == tab_idx, "oui-tab-active")
             for i, pane in enumerate(self._panes):
                 pane.display = (i == tab_idx)
+
+
+class ResponsiveChart(Static):
+    """Chart widget that dynamically scales to its container width."""
+
+    def __init__(self, render_fn: Callable[[int], Text]) -> None:
+        super().__init__(render_fn(32), classes="oui-chart")
+        self._render_fn = render_fn
+
+    def on_mount(self) -> None:
+        w = self.content_size.width or self.size.width
+        if w > 0:
+            self.update(self._render_fn(max(20, w)))
+
+    def on_resize(self, event: Any) -> None:
+        w = self.content_size.width or event.size.width
+        if w > 0:
+            self.update(self._render_fn(max(20, w)))
 
 
 class CarouselWidget(Vertical):
@@ -544,76 +562,37 @@ def _build_widget_inner(node: ElementNode, form_name: str | None, ctx: BuildCont
 
     # ── Charts (all 9 OpenUI chart types) ────────────────────────────────
     if t == "BarChart":
-        return Static(
-            render_bar_chart(
-                p.get("labels") or [],
-                p.get("series") or [],
-                variant=p.get("variant") or "grouped",
-                x_label=p.get("xLabel"),
-                y_label=p.get("yLabel"),
-            ),
-            classes="oui-chart",
-        )
+        labels, series = p.get("labels") or [], p.get("series") or []
+        var, xl, yl = p.get("variant") or "grouped", p.get("xLabel"), p.get("yLabel")
+        return ResponsiveChart(lambda w: render_bar_chart(labels, series, variant=var, x_label=xl, y_label=yl, width=w))
     if t == "HorizontalBarChart":
-        return Static(
-            render_horizontal_bar_chart(
-                p.get("labels") or [],
-                p.get("series") or [],
-                variant=p.get("variant") or "grouped",
-                x_label=p.get("xLabel"),
-                y_label=p.get("yLabel"),
-            ),
-            classes="oui-chart",
-        )
+        labels, series = p.get("labels") or [], p.get("series") or []
+        var, xl, yl = p.get("variant") or "grouped", p.get("xLabel"), p.get("yLabel")
+        return ResponsiveChart(lambda w: render_horizontal_bar_chart(labels, series, variant=var, x_label=xl, y_label=yl, width=w))
     if t == "LineChart":
-        return Static(
-            render_line_or_area_chart(
-                p.get("labels") or [],
-                p.get("series") or [],
-                area=False,
-                variant=p.get("variant") or "linear",
-                x_label=p.get("xLabel"),
-                y_label=p.get("yLabel"),
-            ),
-            classes="oui-chart",
-        )
+        labels, series = p.get("labels") or [], p.get("series") or []
+        var, xl, yl = p.get("variant") or "linear", p.get("xLabel"), p.get("yLabel")
+        return ResponsiveChart(lambda w: render_line_or_area_chart(labels, series, area=False, variant=var, x_label=xl, y_label=yl, width=w))
     if t == "AreaChart":
-        return Static(
-            render_line_or_area_chart(
-                p.get("labels") or [],
-                p.get("series") or [],
-                area=True,
-                variant=p.get("variant") or "linear",
-                x_label=p.get("xLabel"),
-                y_label=p.get("yLabel"),
-            ),
-            classes="oui-chart",
-        )
+        labels, series = p.get("labels") or [], p.get("series") or []
+        var, xl, yl = p.get("variant") or "linear", p.get("xLabel"), p.get("yLabel")
+        return ResponsiveChart(lambda w: render_line_or_area_chart(labels, series, area=True, variant=var, x_label=xl, y_label=yl, width=w))
     if t == "PieChart":
-        return Static(
-            render_pie_or_radial_chart(
-                p.get("labels") or [],
-                p.get("values") or [],
-                variant=p.get("variant") or "pie",
-                appearance=p.get("appearance") or "circular",
-                radial=False,
-            ),
-            classes="oui-chart",
-        )
+        labels, values = p.get("labels") or [], p.get("values") or []
+        var, app_v = p.get("variant") or "pie", p.get("appearance") or "circular"
+        return ResponsiveChart(lambda w: render_pie_or_radial_chart(labels, values, variant=var, appearance=app_v, radial=False, width=w))
     if t == "RadialChart":
-        return Static(
-            render_pie_or_radial_chart(p.get("labels") or [], p.get("values") or [], radial=True),
-            classes="oui-chart",
-        )
+        labels, values = p.get("labels") or [], p.get("values") or []
+        return ResponsiveChart(lambda w: render_pie_or_radial_chart(labels, values, radial=True, width=w))
     if t == "SingleStackedBarChart":
-        return Static(render_single_stacked_bar_chart(p.get("labels") or [], p.get("values") or []), classes="oui-chart")
+        labels, values = p.get("labels") or [], p.get("values") or []
+        return ResponsiveChart(lambda w: render_single_stacked_bar_chart(labels, values, width=w))
     if t == "RadarChart":
-        return Static(render_radar_chart(p.get("labels") or [], p.get("series") or []), classes="oui-chart")
+        labels, series = p.get("labels") or [], p.get("series") or []
+        return ResponsiveChart(lambda w: render_radar_chart(labels, series, width=max(24, w - 2)))
     if t == "ScatterChart":
-        return Static(
-            render_scatter_chart(p.get("datasets") or [], x_label=p.get("xLabel"), y_label=p.get("yLabel")),
-            classes="oui-chart",
-        )
+        ds, xl, yl = p.get("datasets") or [], p.get("xLabel"), p.get("yLabel")
+        return ResponsiveChart(lambda w: render_scatter_chart(ds, x_label=xl, y_label=yl, width=w))
 
     # ── Forms & Interactive Controls ─────────────────────────────────────
     if t == "Form":

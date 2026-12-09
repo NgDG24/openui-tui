@@ -166,8 +166,8 @@ def render_bar_chart(
     if y_label:
         out.append(f"{y_label}\n", style="bold #94a3b8")
 
-    y_axis_w = 7
-    plot_w = max(16, width - y_axis_w - 2)
+    y_axis_w = 6
+    plot_w = max(10, width - y_axis_w - 2)
     slot_w = max(2, plot_w // n_cats)
     bar_w = max(1, (slot_w - 1) if stacked else max(1, (slot_w - 1) // n_ser))
 
@@ -239,8 +239,8 @@ def render_horizontal_bar_chart(
     if not str_labels or not series:
         return Text("No chart data", style="#64748b italic")
 
-    lbl_w = min(16, max(len(l) for l in str_labels) + 1)
-    bar_max_w = max(12, width - lbl_w - 10)
+    lbl_w = min(12, max(len(l) for l in str_labels) + 1)
+    bar_max_w = max(8, width - lbl_w - 9)
     stacked = variant == "stacked"
     if stacked:
         max_val = max(
@@ -311,8 +311,8 @@ def render_line_or_area_chart(
     if math.isclose(vmin, vmax):
         vmax = vmin + 1.0
 
-    y_axis_w = 7
-    plot_w = max(16, width - y_axis_w - 2)
+    y_axis_w = 6
+    plot_w = max(10, width - y_axis_w - 2)
     canvas = BrailleCanvas(plot_w, height)
 
     for si, (_, vals) in enumerate(series):
@@ -399,6 +399,7 @@ def render_pie_or_radial_chart(
     variant: str = "pie",
     appearance: str = "circular",
     radial: bool = False,
+    width: int = 38,
 ) -> Text:
     str_labels = [str(x) for x in (labels or [])]
     nums = [max(0.0, _to_float(x)) for x in (values or [])]
@@ -410,7 +411,8 @@ def render_pie_or_radial_chart(
     nums = nums[:n]
     total = sum(nums)
 
-    cw, ch = 22, 7
+    cw = min(18, max(10, width // 2 - 2))
+    ch = 7
     canvas = BrailleCanvas(cw, ch)
     cx, cy = canvas.pw / 2.0, canvas.ph / 2.0
     r_outer = min(cx, cy) - 1.5
@@ -478,14 +480,14 @@ def render_pie_or_radial_chart(
     return out
 
 
-def render_single_stacked_bar_chart(labels: list[Any], values: list[Any], width: int = 54) -> Text:
+def render_single_stacked_bar_chart(labels: list[Any], values: list[Any], width: int = 38) -> Text:
     str_labels = [str(x) for x in (labels or [])]
     nums = [max(0.0, _to_float(x)) for x in (values or [])]
     n = min(len(str_labels), len(nums))
     if n == 0 or sum(nums[:n]) <= 0:
         return Text("No chart data", style="#64748b italic")
     total = sum(nums[:n])
-    bar_w = max(20, width - 4)
+    bar_w = max(10, width - 2)
     out = Text()
     for i in range(n):
         cells = max(1, round((nums[i] / total) * bar_w))
@@ -568,8 +570,8 @@ def render_scatter_chart(
     if math.isclose(ymin, ymax):
         ymax = ymin + 1.0
 
-    y_axis_w = 7
-    plot_w = max(16, width - y_axis_w - 2)
+    y_axis_w = 6
+    plot_w = max(10, width - y_axis_w - 2)
     canvas = BrailleCanvas(plot_w, height)
     for si, (_, pts) in enumerate(datasets):
         col = PALETTE[si % len(PALETTE)]
