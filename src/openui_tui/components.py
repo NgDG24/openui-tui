@@ -670,8 +670,8 @@ def _build_widget_inner(node: ElementNode, form_name: str | None, ctx: BuildCont
         items = p.get("items") or []
         opts = [(to_js_string(_el_prop(it, "label") or ""), to_js_string(_el_prop(it, "value") or "")) for it in items]
         cur, setter, _ = _resolve_field_binding(p.get("value"), form_name, fname, "select", ctx.runtime)
-        val_arg = to_js_string(cur) if (cur is not None and any(v == to_js_string(cur) for _, v in opts)) else Select.BLANK
-        sel = Select(opts, value=val_arg, prompt=to_js_string(p.get("placeholder") or "Select..."), classes="oui-select")
+        val_arg = to_js_string(cur) if (cur is not None and any(v == to_js_string(cur) for _, v in opts)) else Select.NULL
+        sel = Select(opts, value=val_arg, allow_blank=True, prompt=to_js_string(p.get("placeholder") or "Select..."), classes="oui-select")
         sel._oui_setter = setter  # type: ignore[attr-defined]
         return sel
 

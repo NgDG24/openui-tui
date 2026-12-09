@@ -114,3 +114,22 @@ def test_cli_prompt_and_static_render(capsys) -> None:
     out = capsys.readouterr().out
     assert "OpenUI Lang Syntax Rules" in out
     assert "BarChart(" in out
+
+
+@pytest.mark.asyncio
+async def test_stream_all_scenes_and_rapid_switching() -> None:
+    app = OpenUIStudioApp(mode="demo", initial_scene=1, stream_speed="normal")
+    async with app.run_test(size=(120, 30)) as pilot:
+        await pilot.pause(0.3)
+        await pilot.press("2")
+        for _ in range(40):
+            if app._stream_task is not None and app._stream_task.done():
+                break
+            await pilot.pause(0.08)
+        renderer = app.query_one("#main-renderer", OpenUIRenderer)
+        await _settle(pilot, renderer)
+        assert app._scene_idx == 2
+        for key, expected_idx in (("3", 3), ("4", 4), ("5", 5), ("1", 1), ("2", 2)):
+            await pilot.press(key)
+            await pilot.pause(0.15)
+            assert app._scene_idx == expected_idx

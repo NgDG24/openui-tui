@@ -216,7 +216,7 @@ class OpenUIRenderer(VerticalScroll):
         setter = getattr(event.select, "_oui_setter", None)
         if setter is not None:
             event.stop()
-            setter(None if event.value == Select.BLANK else event.value)
+            setter(None if event.value == Select.NULL else event.value)
 
     def on_checkbox_changed(self, event: Checkbox.Changed) -> None:
         if self._is_rebuilding:
