@@ -22,6 +22,14 @@ The official OpenUI ecosystem (`thesysdev/openui`) supports React, Vue, Svelte, 
 
 ---
 
+## Demo Video (58s)
+
+Watch the full 58-second studio recording directly on GitHub: **[`demo/openui-tui-demo.mp4`](https://github.com/NgDG24/openui-tui/blob/main/demo/openui-tui-demo.mp4)** ([direct MP4](https://github.com/NgDG24/openui-tui/raw/main/demo/openui-tui-demo.mp4)).
+
+[![openui-tui Demo Video](demo/screenshots/01_streaming_dashboard.png)](https://github.com/NgDG24/openui-tui/blob/main/demo/openui-tui-demo.mp4)
+
+---
+
 ## Live Screenshots
 
 | Streaming Incident Ops Dashboard | Validated Form & `@Run` Mutation |
@@ -37,7 +45,7 @@ The official OpenUI ecosystem (`thesysdev/openui`) supports React, Vue, Svelte, 
 ## 30-Second Quickstart
 
 ```bash
-git clone https://github.com/<your-username>/openui-tui.git
+git clone https://github.com/NgDG24/openui-tui.git
 cd openui-tui
 python -m venv .venv
 # Windows: .venv\Scripts\activate  |  macOS/Linux: source .venv/bin/activate
